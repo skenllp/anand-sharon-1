@@ -55,7 +55,6 @@ const SITE_CONFIG = {
       photo: 'images/couple/sharon-portrait-700.webp',
       photoAlt: 'Portrait of Sharon in a yellow dress by the ocean',
     },
-    designerCredit: 'Created by Sahil',
   },
 
   /* ---- Invitation Message ----------------------------------------------- */
@@ -268,8 +267,6 @@ const SITE_CONFIG = {
     heading: 'For Being Part of Our Story',
     names: 'Anand & Sharon',
     tagline: 'Forever, Our Way.',
-    creditLabel: 'Created by Sahil',
-    creditUrl: 'https://sahilmuhd.com/',
   },
 
   /* ---- Background Music ------------------------------------------------- */
