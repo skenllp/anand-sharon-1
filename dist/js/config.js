@@ -43,7 +43,7 @@ const SITE_CONFIG = {
       role: 'The Groom',
       name: 'Anand',
       relation: 'Son of',
-      parents: ['Anilkumar KK', 'Liji Vijayan'],
+      parents: ['Anil', 'Liji'],
       photo: 'images/couple/anand-700.webp',
       photoAlt: 'Portrait of Anand smiling in golden-hour sunlight',
     },
