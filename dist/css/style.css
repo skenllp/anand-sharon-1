@@ -2492,6 +2492,19 @@ img, svg {
   word-break: break-word;
 }
 
+.guestbook__author {
+  align-self: flex-end;
+  max-width: 100%;
+  color: rgba(241, 223, 156, 0.88);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-align: right;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
 .guestbook__empty {
   padding: 24px 18px;
   border-radius: 16px;
@@ -2684,6 +2697,11 @@ img, svg {
 .gb-form__input:focus {
   outline: none;
   border-color: var(--gold-dark);
+}
+
+.gb-form__input[aria-invalid="true"] {
+  border-color: #a83c2b;
+  box-shadow: 0 0 0 2px rgba(168, 60, 43, 0.12);
 }
 
 .gb-form__textarea {

@@ -46,6 +46,6 @@ Click **Publish**.
 1. Deploy or run the Christian Edition (`npm run dev`).
 2. Open the **Wishes & Blessings** section.
 3. Click **Leave Your Wishes**.
-4. Enter a wish and submit it.
-5. Confirm the new card appears and that the entry is visible under `wishes` in Firebase Console.
+4. Optionally enter a name (up to 60 characters), then enter a wish (up to 500 characters) and submit it.
+5. Confirm the wish and its name appear on the website and that the entry is visible under `wishes` in Firebase Console. Older entries without a name display as Anonymous; no migration is needed.
 6. If wishes do not appear, verify the project ID, database ID `(default)`, collection name, and published rules.

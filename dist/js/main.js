@@ -953,6 +953,7 @@
     if (bgEl && gb.background) bgEl.style.backgroundImage = `url('${gb.background}')`;
     if (eyebrowEl && gb.eyebrow) eyebrowEl.textContent = gb.eyebrow;
     if (subEl && gb.subtitle) subEl.textContent = gb.subtitle;
+    if (wishNameEl) wishNameEl.maxLength = 60;
     if (wishTextEl) wishTextEl.maxLength = maxChars;
 
     let publishedWishes = [];
@@ -972,6 +973,7 @@
         <article class="guestbook__card">
           <span class="guestbook__quote-mark" aria-hidden="true">“</span>
           <p class="guestbook__text">${esc(item.wish)}</p>
+          <p class="guestbook__author">${esc(item.name || 'Anonymous')}</p>
         </article>
       `;
     }
@@ -1020,9 +1022,10 @@
           .map((doc) => {
             const f = doc.fields || {};
             const wish = f.wish && typeof f.wish.stringValue === 'string' ? f.wish.stringValue.trim() : '';
+            const name = f.name && typeof f.name.stringValue === 'string' ? f.name.stringValue.trim() : '';
             const approved = f.approved && typeof f.approved.booleanValue === 'boolean' ? f.approved.booleanValue : true;
             const createdAt = f.createdAt ? Number(f.createdAt.integerValue || f.createdAt.doubleValue || 0) : 0;
-            return { wish, approved, createdAt };
+            return { name: name || 'Anonymous', wish, approved, createdAt };
           })
           .filter((item) => item.wish && item.approved !== false)
           .sort((a, b) => b.createdAt - a.createdAt);
@@ -1098,8 +1101,36 @@
           return;
         }
 
-        const cleanWish = sanitizeInput(wishTextEl ? wishTextEl.value : '', maxChars);
-        const cleanName = sanitizeInput(wishNameEl ? wishNameEl.value : '', 60);
+        const rawWish = wishTextEl ? wishTextEl.value : '';
+        const rawName = wishNameEl ? wishNameEl.value : '';
+        const cleanWish = sanitizeInput(rawWish, maxChars);
+        const cleanName = sanitizeInput(rawName, 60);
+
+        if (rawName.trim().length > 60) {
+          if (wishNameEl) {
+            wishNameEl.setAttribute('aria-invalid', 'true');
+            wishNameEl.focus();
+          }
+          if (wishStatusEl) {
+            wishStatusEl.hidden = false;
+            wishStatusEl.className = 'gb-form__status bad';
+            wishStatusEl.textContent = 'Your name must be 60 characters or fewer.';
+          }
+          return;
+        }
+
+        if (rawWish.length > maxChars) {
+          if (wishTextEl) {
+            wishTextEl.setAttribute('aria-invalid', 'true');
+            wishTextEl.focus();
+          }
+          if (wishStatusEl) {
+            wishStatusEl.hidden = false;
+            wishStatusEl.className = 'gb-form__status bad';
+            wishStatusEl.textContent = `Your wishes must be ${maxChars} characters or fewer.`;
+          }
+          return;
+        }
 
         if (!cleanWish) {
           if (wishStatusEl) {
@@ -1107,10 +1138,15 @@
             wishStatusEl.className = 'gb-form__status bad';
             wishStatusEl.textContent = 'Please write your wishes before submitting.';
           }
-          if (wishTextEl) wishTextEl.focus();
+          if (wishTextEl) {
+            wishTextEl.setAttribute('aria-invalid', 'true');
+            wishTextEl.focus();
+          }
           return;
         }
 
+        if (wishNameEl) wishNameEl.removeAttribute('aria-invalid');
+        if (wishTextEl) wishTextEl.removeAttribute('aria-invalid');
         const dedupKey = `${cleanName}::${cleanWish}`;
         if (dedupKey === lastSubmittedKey) {
           if (wishStatusEl) {
@@ -1167,6 +1203,12 @@
         }
       });
     }
+
+    [wishNameEl, wishTextEl].forEach((input) => {
+      if (input) {
+        input.addEventListener('input', () => input.removeAttribute('aria-invalid'));
+      }
+    });
 
     loadWishes();
   })();
