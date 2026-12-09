@@ -1,0 +1,14 @@
+{
+  "name": "anand-sharon-christian",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Anand & Sharon — Forever, Our Way. Wedding invitation website.",
+  "scripts": {
+    "dev": "npx --yes serve .",
+    "build": "node scripts/build.js",
+    "start": "npx --yes serve dist"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

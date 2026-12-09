@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Anand &amp; Sharon | Wedding Invitation</title>
+  <meta name="description" content="Join Anand and Sharon as they celebrate their love and the beginning of forever.">
+  <meta name="theme-color" content="#FAF7EF">
+  <link rel="canonical" href="%SITE_URL%/">
+
+  <!-- Open Graph / WhatsApp / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anand &amp; Sharon">
+  <meta property="og:url" content="%SITE_URL%/">
+  <meta property="og:title" content="Anand &amp; Sharon | Wedding Invitation">
+  <meta property="og:description" content="Join Anand and Sharon as they celebrate their love and the beginning of forever.">
+  <meta property="og:image" content="%SITE_URL%/%OG_IMAGE%">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anand &amp; Sharon — 10 January 2027">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Anand &amp; Sharon | Wedding Invitation">
+  <meta name="twitter:description" content="Join Anand and Sharon as they celebrate their love and the beginning of forever.">
+  <meta name="twitter:image" content="%SITE_URL%/%OG_IMAGE%">
+
+  <!-- Icons (A & S monogram favicon) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/seo/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/seo/apple-touch-icon.png">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=Great+Vibes&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;family=Poppins:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/EdwardianScriptITC.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="images/events/hero-poster.webp" fetchpriority="high">
+
+  <link rel="stylesheet" href="css/style.css">
+  <noscript><style>body.locked{overflow:auto!important;height:auto!important}#gate{display:none!important}#site{opacity:1!important}.reveal,.photo-card{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+</head>
+<body class="locked">
+
+  <!-- Texture & Scroll Progress (Jeffin & Sneha) -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress__bar" id="scrollProgressBar"></div></div>
+
+  <!-- ===================== 1. OPENING INVITATION GATE (Jeffin & Sneha) ===================== -->
+  <section id="gate" class="gate" aria-label="Invitation opening screen">
+    <canvas id="gateCanvas" class="gate__canvas" aria-hidden="true"></canvas>
+    <div class="gate__parallax" id="gateParallax" aria-hidden="true"></div>
+
+    <!-- Ornamental Arch Header (Desktop subtle corners + Mobile pointed arch matching Jeffin & Sneha) -->
+    <svg class="gate__arch-decor gate__arch-decor--desktop" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 H1440 V24 Q1080 96 720 34 Q360 96 0 24 Z" fill="#302B25" opacity="0.92"/>
+      <path d="M0 24 Q360 96 720 34 Q1080 96 1440 24" fill="none" stroke="#C8A44D" stroke-width="1.8"/>
+    </svg>
+
+    <svg class="gate__arch-decor gate__arch-decor--mobile" viewBox="0 0 430 220" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 H430 V215 Q340 112 215 84 Q90 112 0 215 Z" fill="#302B25"/>
+      <path d="M0 215 Q90 112 215 84 Q340 112 430 215" fill="none" stroke="#C8A44D" stroke-width="2.2"/>
+    </svg>
+
+    <div class="gate__content">
+      <div class="gate__divider-ornament" aria-hidden="true">
+        <span></span><i></i><span></span>
+      </div>
+
+      <svg class="gate__flourish" viewBox="0 0 200 50" aria-hidden="true">
+        <path class="gate__flourish-path" d="M10 25 C30 8, 55 42, 80 25 C105 8, 120 42, 145 25 C165 8, 180 42, 190 25" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-linecap="round"/>
+        <circle class="gate__flourish-dot" cx="100" cy="25" r="3" fill="var(--gold)"/>
+        <circle class="gate__flourish-dot" cx="40" cy="28" r="1.8" fill="var(--gold-dark)" opacity="0.7"/>
+        <circle class="gate__flourish-dot" cx="160" cy="28" r="1.8" fill="var(--gold-dark)" opacity="0.7"/>
+      </svg>
+
+      <p class="gate__eyebrow" id="gateEyebrow">Together With Their Families</p>
+
+      <p class="gate__names-text" id="gateNames">Anand <span class="gate__amp-text">&amp;</span> Sharon</p>
+
+      <p class="gate__date" id="gateDate">10 January 2027</p>
+
+      <p class="gate__tagline" id="gateTagline">Two hearts. One forever.</p>
+
+      <button id="gateButton" class="gate__button" type="button">
+        <span class="gate__button-ring"></span>
+        <span class="gate__button-ring gate__button-ring--2"></span>
+        <span class="gate__button-label">Open Invitation</span>
+      </button>
+
+      <p class="gate__tap-hint" aria-hidden="true">tap to open</p>
+    </div>
+  </section>
+
+  <!-- ===================== AMBIENT DECOR (Jishnu & Vibha) ===================== -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+  <div id="petal-field" aria-hidden="true"></div>
+  <div id="particles" aria-hidden="true"></div>
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+  <!-- ===================== MAIN SITE ===================== -->
+  <main id="site" aria-hidden="true">
+
+    <!-- 2. CINEMATIC HERO (Jishnu & Vibha layout + Anand & Sharon video) -->
+    <section id="hero" class="section bg-section">
+      <div class="hero-media" id="hero-media" aria-hidden="true">
+        <img class="hero-fallback" id="hero-fallback" src="images/couple/ocean-1400.webp" alt="" decoding="async">
+        <video id="hero-video" muted loop playsinline webkit-playsinline preload="metadata" disablepictureinpicture disableremoteplayback poster="images/events/hero-poster.webp" tabindex="-1"></video>
+      </div>
+      <div class="veil hero-veil"></div>
+      <div class="bg-content">
+        <div class="monogram" id="hero-eyebrow">The Wedding Celebration Of</div>
+        <h1 class="hero-names script" id="hero-names">
+          <span class="name-part">Anand</span>
+          <span class="amp serif">&amp;</span>
+          <span class="name-part">Sharon</span>
+        </h1>
+        <p class="hero-sub" id="hero-date">10 JANUARY 2027</p>
+        <p class="hero-tagline" id="hero-tagline">Forever, our way.</p>
+      </div>
+      <button type="button" class="scroll-cue" id="scroll-cue" aria-label="Scroll to invitation">
+        <span>Scroll</span>
+        <span class="line"></span>
+      </button>
+    </section>
+
+    <!-- 3. INVITATION MESSAGE (Jeffin & Sneha) -->
+    <section class="section ayah" id="ayah">
+      <div class="ayah__frame reveal">
+        <div class="ayah__copy">
+          <svg class="glyph glyph--star" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 2 L23 17 L38 20 L23 23 L20 38 L17 23 L2 20 L17 17 Z" fill="var(--butter)"/>
+          </svg>
+          <p class="ayah__eyebrow" id="inviteEyebrow">With Love &amp; Blessings</p>
+          <h2 class="ayah__title" id="inviteHeading">Two Hearts, One Forever</h2>
+          <div class="divider-diamond"><span></span><i></i><span></span></div>
+          <p class="ayah__translation" id="invitePara1">
+            Together with our beloved families, we invite you to celebrate our love as we begin a beautiful journey together, embracing one forever.
+          </p>
+          <p class="ayah__translation" id="invitePara2">
+            Your presence and blessings will make our celebration even more special.
+          </p>
+          <p class="ayah__ref" id="inviteSign">Anand &amp; Sharon</p>
+        </div>
+
+        <aside class="ayah__card" aria-label="Anand and Sharon wedding invitation card">
+          <div class="ayah__card-inner">
+            <span class="ayah__card-corner ayah__card-corner--tl" aria-hidden="true"></span>
+            <span class="ayah__card-corner ayah__card-corner--tr" aria-hidden="true"></span>
+            <span class="ayah__card-corner ayah__card-corner--bl" aria-hidden="true"></span>
+            <span class="ayah__card-corner ayah__card-corner--br" aria-hidden="true"></span>
+
+            <p class="ayah__card-eyebrow">Save The Dates</p>
+            <div class="ayah__card-monogram" aria-hidden="true">A <span>&amp;</span> S</div>
+            <p class="ayah__card-names">Anand &amp; Sharon</p>
+            <div class="divider-diamond"><span></span><i></i><span></span></div>
+            <p class="ayah__card-dates">10 January 2027</p>
+            <p class="ayah__card-events">Christian Ceremony · Reception</p>
+            <p class="ayah__card-meta">Kerala, India · Forever, Our Way</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. COUPLE & PARENTS INTRODUCTION (Jeffin & Sneha) -->
+    <section class="section couple" id="couple">
+      <div class="couple__head reveal">
+        <p class="eyebrow">Two Families, One Forever</p>
+        <h2 class="section-title">The Couple</h2>
+        <div class="divider-diamond"><span></span><i></i><span></span></div>
+      </div>
+
+      <div class="couple__grid reveal">
+        <!-- Groom First -->
+        <article class="couple-card couple-card--groom">
+          <p class="couple-card__role" id="groomRole">The Groom</p>
+          <h3 class="couple-card__name" id="groomName">Anand</h3>
+          <div class="divider-diamond"><span></span><i></i><span></span></div>
+          <p class="couple-card__relation" id="groomRelation">Son of</p>
+          <p class="couple-card__parents" id="groomParents">Anilkumar KK<br><em>&amp;</em> Liji Vijayan</p>
+        </article>
+
+        <!-- Centre Ornament -->
+        <div class="couple__sep" aria-hidden="true">
+          <span class="couple__sep-line"></span>
+          <svg class="couple__sep-icon" viewBox="0 0 40 40" width="32" height="32">
+            <path d="M20 2 L23 17 L38 20 L23 23 L20 38 L17 23 L2 20 L17 17 Z" fill="var(--gold)"/>
+          </svg>
+          <span class="couple__sep-line"></span>
+        </div>
+
+        <!-- Bride Second -->
+        <article class="couple-card couple-card--bride">
+          <p class="couple-card__role" id="brideRole">The Bride</p>
+          <h3 class="couple-card__name" id="brideName">Sharon</h3>
+          <div class="divider-diamond"><span></span><i></i><span></span></div>
+          <p class="couple-card__relation" id="brideRelation">Daughter of</p>
+          <p class="couple-card__parents" id="brideParents">Samuel PA<br><em>&amp;</em> Gigi Samuel</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. WEDDING CELEBRATION CHAPTERS -->
+    <section id="events" class="section">
+      <div class="eyebrow">The Celebrations</div>
+      <h2 style="font-size:clamp(28px,4.2vw,46px);color:var(--choc);letter-spacing:0.04em;">TWO CHAPTERS, ONE FOREVER</h2>
+      <div class="event-grid" id="event-grid"></div>
+    </section>
+
+    <!-- 6. COMPACT EDITORIAL PHOTO ALBUM -->
+    <section id="gallery" class="section">
+      <div class="album-shell">
+        <div class="album-head reveal">
+          <div class="eyebrow">Our Album</div>
+          <h2 class="section-title album-title">Moments of Us</h2>
+          <p class="album-sub">A little glimpse into our forever.</p>
+        </div>
+
+        <div class="album-carousel" id="albumCarousel" aria-label="Anand and Sharon editorial photo album">
+          <div class="album-track" id="albumTrack"></div>
+        </div>
+
+        <div class="album-controls">
+          <button type="button" class="album-nav album-nav--prev" id="albumPrev" aria-label="Previous spread">‹</button>
+          <div class="album-dots" id="albumDots" role="tablist" aria-label="Album pages"></div>
+          <button type="button" class="album-nav album-nav--next" id="albumNext" aria-label="Next spread">›</button>
+        </div>
+
+        <div class="album-actions">
+          <button type="button" class="btn album-view-all" id="albumViewAll">View All Photos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer">
+      <button id="lightbox-close" type="button" aria-label="Close">✕</button>
+      <div id="lightbox-counter" class="lightbox-counter" aria-live="polite"></div>
+      <button id="lightbox-prev" type="button" aria-label="Previous">‹</button>
+      <img id="lightbox-img" src="" alt="">
+      <button id="lightbox-next" type="button" aria-label="Next">›</button>
+    </div>
+
+    <!-- 7. COUNTDOWN (Jishnu & Vibha) -->
+    <section id="countdown" class="section marble-bg">
+      <div class="eyebrow" id="cd-eyebrow">10 January 2027 · 3:30 PM IST</div>
+      <h2 id="cd-heading" style="font-size:clamp(28px,4vw,42px);color:var(--choc);">Until Our Forever Begins</h2>
+      <div class="flip-row" id="flip-row">
+        <div class="flip-unit">
+          <div class="flip-box"><span class="flip-num" id="cd-days">00</span></div>
+          <span class="flip-label">Days</span>
+        </div>
+        <div class="flip-unit">
+          <div class="flip-box"><span class="flip-num" id="cd-hours">00</span></div>
+          <span class="flip-label">Hours</span>
+        </div>
+        <div class="flip-unit">
+          <div class="flip-box"><span class="flip-num" id="cd-mins">00</span></div>
+          <span class="flip-label">Mins</span>
+        </div>
+        <div class="flip-unit">
+          <div class="flip-box"><span class="flip-num" id="cd-secs">00</span></div>
+          <span class="flip-label">Secs</span>
+        </div>
+      </div>
+      <p class="cd-done-msg" id="cd-done" hidden>Our forever begins today.</p>
+    </section>
+
+    <!-- 8. VENUE DIRECTIONS -->
+    <section class="section venue" id="venue">
+      <div class="venue__head reveal">
+        <p class="eyebrow">Join Us At</p>
+        <h2 class="section-title">Venue &amp; Directions</h2>
+        <div class="divider-diamond"><span></span><i></i><span></span></div>
+      </div>
+
+      <div class="venue__grid reveal" id="venueGrid"></div>
+    </section>
+
+    <!-- 9. RSVP (Jeffin & Sneha) -->
+    <section class="section rsvp" id="rsvp">
+      <div class="rsvp__head reveal">
+        <p class="eyebrow">Kindly Reply</p>
+        <h2 class="section-title">RSVP</h2>
+        <p class="rsvp__sub">Let us know if you'll be joining us — your presence and blessings mean the world to us.</p>
+        <div class="divider-diamond"><span></span><i></i><span></span></div>
+      </div>
+
+      <form class="rsvp__form reveal" id="rsvpForm" novalidate>
+        <p class="rsvp__closed" id="rsvpClosed" hidden role="note">
+          RSVP submissions will open soon once our guest portal is connected. Please check back shortly.
+        </p>
+
+        <fieldset class="rsvp__fieldset" id="rsvpFieldset">
+          <div class="rsvp__field">
+            <label class="rsvp__label" for="rsvpName">Guest Name</label>
+            <input class="rsvp__input" type="text" id="rsvpName" name="name" autocomplete="name" required placeholder="Full Name">
+          </div>
+
+          <div class="rsvp__field">
+            <label class="rsvp__label" for="rsvpPhone">Phone Number</label>
+            <input class="rsvp__input" type="tel" id="rsvpPhone" name="phone" autocomplete="tel" required placeholder="+91">
+          </div>
+
+          <div class="rsvp__field">
+            <label class="rsvp__label" for="rsvpCount">Number of Guests</label>
+            <div class="rsvp__counter">
+              <button type="button" class="rsvp__counter-btn" id="rsvpMinus" aria-label="Decrease guests">−</button>
+              <input class="rsvp__counter-input" type="number" id="rsvpCount" name="guests" value="1" min="1" max="10" readonly>
+              <button type="button" class="rsvp__counter-btn" id="rsvpPlus" aria-label="Increase guests">+</button>
+            </div>
+          </div>
+
+          <div id="rsvpEventToggles"></div>
+
+          <div class="rsvp__field">
+            <label class="rsvp__label" for="rsvpMessage">Wishes <span class="rsvp__optional">(optional)</span></label>
+            <textarea class="rsvp__input rsvp__textarea" id="rsvpMessage" name="message" placeholder="Leave a note or blessing for Anand &amp; Sharon..." rows="3"></textarea>
+          </div>
+
+          <button type="submit" class="rsvp__submit" id="rsvpSubmit">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span id="rsvpSubmitLabel">Submit RSVP</span>
+          </button>
+        </fieldset>
+
+        <p class="rsvp__status" id="rsvpStatus" role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+
+    <!-- 10. WISHES & BLESSINGS GUESTBOOK -->
+    <section class="section guestbook bg-section" id="guestbook">
+      <div class="bg-layer guestbook__bg" id="guestbookBg" style="background-image:url('images/couple/portrait-1400.webp');"></div>
+      <div class="guestbook__overlay" aria-hidden="true"></div>
+
+      <div class="guestbook__glass reveal">
+        <header class="guestbook__head">
+          <div class="guestbook__head-copy">
+            <p class="guestbook__eyebrow" id="guestbookEyebrow">GUEST BOOK</p>
+            <h2 class="guestbook__title" id="guestbookTitle">Wishes <span>&amp;</span> blessings</h2>
+            <p class="guestbook__sub" id="guestbookSub">Anonymous notes from the people who love us, gathered with gratitude.</p>
+          </div>
+          <div class="guestbook__badge" id="guestbookCountBadge" aria-live="polite">0 WISHES</div>
+        </header>
+
+        <div class="guestbook__grid" id="guestbookGrid" aria-live="polite"></div>
+
+        <p class="guestbook__empty" id="guestbookEmpty" hidden>
+          No published wishes yet. Be the first to leave a blessing for Anand &amp; Sharon.
+        </p>
+
+        <p class="guestbook__notice" id="guestbookNotice" hidden></p>
+
+        <div class="guestbook__actions">
+          <button type="button" class="guestbook__btn guestbook__btn--primary" id="openWishModalBtn">Leave Your Wishes</button>
+          <button type="button" class="guestbook__btn guestbook__btn--secondary" id="openAllWishesBtn" hidden>View All Wishes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guestbook: Leave Your Wishes Modal -->
+    <div class="gb-modal" id="wishFormModal" role="dialog" aria-modal="true" aria-labelledby="wishModalTitle" hidden>
+      <div class="gb-modal__backdrop" data-close-gb-modal="wishFormModal"></div>
+      <div class="gb-modal__panel">
+        <button type="button" class="gb-modal__close" data-close-gb-modal="wishFormModal" aria-label="Close">✕</button>
+        <p class="gb-modal__eyebrow">GUEST BOOK</p>
+        <h3 class="gb-modal__title" id="wishModalTitle">Leave Your Wishes</h3>
+        <form id="wishForm" class="gb-form" novalidate>
+          <div class="gb-form__field">
+            <label class="gb-form__label" for="wishName">Your name <span class="gb-form__opt">(optional)</span></label>
+            <input class="gb-form__input" type="text" id="wishName" name="name" maxlength="60" placeholder="Optional — wishes appear anonymously">
+          </div>
+          <div class="gb-form__field">
+            <label class="gb-form__label" for="wishText">Your wishes <span class="gb-form__req">*</span></label>
+            <textarea class="gb-form__input gb-form__textarea" id="wishText" name="wish" rows="4" maxlength="500" required placeholder="Leave a little love for Anand &amp; Sharon..."></textarea>
+            <div class="gb-form__meta">
+              <span class="gb-form__hint">English, മലയാളം &amp; emojis welcome</span>
+              <span class="gb-form__count" id="wishCharCount">0 / 500</span>
+            </div>
+          </div>
+          <button type="submit" class="guestbook__btn guestbook__btn--primary gb-form__submit" id="wishSubmitBtn">
+            <span id="wishSubmitLabel">Submit Wishes</span>
+          </button>
+          <p class="gb-form__status" id="wishFormStatus" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Guestbook: View All Wishes Modal -->
+    <div class="gb-modal" id="allWishesModal" role="dialog" aria-modal="true" aria-labelledby="allWishesTitle" hidden>
+      <div class="gb-modal__backdrop" data-close-gb-modal="allWishesModal"></div>
+      <div class="gb-modal__panel gb-modal__panel--wide">
+        <button type="button" class="gb-modal__close" data-close-gb-modal="allWishesModal" aria-label="Close">✕</button>
+        <p class="gb-modal__eyebrow">GUEST BOOK</p>
+        <h3 class="gb-modal__title" id="allWishesTitle">All Wishes &amp; Blessings</h3>
+        <div class="gb-modal__scroll" id="allWishesList"></div>
+      </div>
+    </div>
+
+    <!-- 11. CLOSING FOOTER (Jishnu & Vibha) -->
+    <footer id="footer-section" class="section bg-section">
+      <div class="bg-layer" id="footer-bg" style="background-image:url('images/couple/ocean-1400.webp');animation-duration:34s;"></div>
+      <div class="veil" style="background:linear-gradient(180deg, rgba(48,43,37,0.38), rgba(48,43,37,0.58) 42%, rgba(28,24,20,0.84));"></div>
+      <div id="lantern-field" aria-hidden="true"></div>
+      <div class="bg-content footer-content">
+        <div class="thank" id="footer-thank">Thank You</div>
+        <h2 class="serif" id="footer-heading">For Being Part of Our Story</h2>
+        <div class="fnames script" id="footer-names">Anand &amp; Sharon</div>
+        <div class="best" id="footer-tagline">Forever, Our Way.</div>
+        <div class="footer-actions">
+          <button type="button" class="btn" id="footer-top-btn">↑ Back To Top</button>
+          <button type="button" class="btn solid" id="footer-share-btn">Share Invitation ↗</button>
+        </div>
+        <p class="footer-credit" id="footer-credit">Created by <a href="https://sahilmuhd.com/" target="_blank" rel="noopener">Sahil</a></p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Optional Background Music Player (only shown when SITE_CONFIG.music is configured) -->
+  <button id="player" type="button" aria-label="Toggle music" hidden>
+    <svg id="icon-play" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+      <polygon points="6 4 20 12 6 20 6 4"></polygon>
+    </svg>
+    <svg id="icon-pause" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" style="display:none;">
+      <rect x="6" y="4" width="4" height="16"></rect>
+      <rect x="14" y="4" width="4" height="16"></rect>
+    </svg>
+  </button>
+  <audio id="bg-music" loop preload="auto" playsinline webkit-playsinline></audio>
+
+  <!-- Libraries (matching Jishnu & Vibha) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
