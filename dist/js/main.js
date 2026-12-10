@@ -38,7 +38,7 @@
     if ($('#hero-tagline')) $('#hero-tagline').textContent = C.couple.theme || '';
 
     if ($('#groomRole')) $('#groomRole').textContent = g.role || 'The Groom';
-    if ($('#groomName')) $('#groomName').textContent = g.name || 'Anand';
+    if ($('#groomName')) $('#groomName').textContent = g.fullName || g.name || 'Anand';
     if ($('#groomRelation')) $('#groomRelation').textContent = g.relation || 'Son of';
     if ($('#groomParents') && Array.isArray(g.parents)) {
       $('#groomParents').innerHTML = `${esc(g.parents[0])}<br><em>&amp;</em> ${esc(g.parents[1])}`;
@@ -49,7 +49,7 @@
     }
 
     if ($('#brideRole')) $('#brideRole').textContent = b.role || 'The Bride';
-    if ($('#brideName')) $('#brideName').textContent = b.name || 'Sharon';
+    if ($('#brideName')) $('#brideName').textContent = b.fullName || b.name || 'Sharon';
     if ($('#brideRelation')) $('#brideRelation').textContent = b.relation || 'Daughter of';
     if ($('#brideParents') && Array.isArray(b.parents)) {
       $('#brideParents').innerHTML = `${esc(b.parents[0])}<br><em>&amp;</em> ${esc(b.parents[1])}`;

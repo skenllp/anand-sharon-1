@@ -42,6 +42,7 @@ const SITE_CONFIG = {
     groom: {
       role: 'The Groom',
       name: 'Anand',
+      fullName: 'Anand Anil',
       relation: 'Son of',
       parents: ['Anil', 'Liji'],
       photo: 'images/couple/anand-700.webp',
@@ -50,8 +51,9 @@ const SITE_CONFIG = {
     bride: {
       role: 'The Bride',
       name: 'Sharon',
+      fullName: 'Sharon Samuel',
       relation: 'Daughter of',
-      parents: ['Samuel PA', 'Gigi Samuel'],
+      parents: ['Samuel', 'Gigi'],
       photo: 'images/couple/sharon-portrait-700.webp',
       photoAlt: 'Portrait of Sharon in a yellow dress by the ocean',
     },
@@ -157,19 +159,8 @@ const SITE_CONFIG = {
     },
   ],
 
-  /* ---- Animated Photo Wall (all 9 original photographs) ----------------- */
+  /* ---- Animated Photo Wall (8 original photographs) ----------------- */
   gallery: [
-    {
-      src: 'images/couple/sharon-800.webp',
-      large: 'images/couple/sharon-1400.webp',
-      alt: 'Sharon walking barefoot along the shoreline in a yellow dress at golden hour',
-      size: 'sm',
-      enter: 'up',
-      speed: '0.04',
-      rot: '-1.8deg',
-      nudgeY: '10px',
-      delay: '0.2s',
-    },
     {
       src: 'images/couple/collage-forever-800.webp',
       large: 'images/couple/collage-forever-1400.webp',
